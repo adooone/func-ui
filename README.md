@@ -102,6 +102,7 @@ export default { presets: [funcPreset], content: [/* ... */] };
 | `IconButton` | Square icon-only button |
 | `LinkButton` | An anchor that looks like a `Button` |
 | `FileButton` | A button wrapping a hidden file input (`onFiles`) |
+| `GhostToggle` | A bare word that lights an accent underline while pressed |
 | `CopyButton` | Copies text to the clipboard and confirms inline |
 | `LampButton` | The lit retro action — `tone` is the lamp colour, `rounded` the pill or soft square |
 | `LampIconButton` | Icon-only lamp, square with a round lit surface |
@@ -110,14 +111,16 @@ export default { presets: [funcPreset], content: [/* ... */] };
 
 | Component | What it is |
 | --- | --- |
-| `Input` | Single-line text field with label and error slots |
-| `Textarea` | Multi-line counterpart |
+| `Input` | Single-line text field with label and error slots — `bare` drops the frame |
+| `Textarea` | Multi-line counterpart — `bare` drops the frame, `autoGrow` follows the text |
 | `Select` | Combobox over `SelectOption[]`, with a hidden native select for form posts |
 | `Checkbox` | Checkbox with label |
 | `Radio` / `RadioGroup` | A single radio, or a managed group from `RadioOption[]` |
 | `Switch` | On/off toggle |
 | `LampSwitch` | Lit rocker with the O / I legend, on the same native checkbox |
 | `Slider` | Range input, horizontal or vertical |
+| `LampSlider` | A `LampMeter` you set with the hand and the keyboard, over a native range input |
+| `ColorSwatches` | Single choice from colour swatches, with an optional word option such as "auto" |
 
 ### Overlays
 

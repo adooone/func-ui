@@ -33,6 +33,9 @@ export type { LampStatusProps, LampStatusValue } from './components/lamp-status'
 export { LampMeter } from './components/lamp-meter';
 export type { LampMeterProps } from './components/lamp-meter';
 
+export { LampSlider } from './components/lamp-slider';
+export type { LampSliderProps } from './components/lamp-slider';
+
 export type { LampSize, LampTone } from './types/lamp';
 
 export { LinkButton } from './components/link-button';
@@ -97,6 +100,12 @@ export type { ProgressProps } from './components/progress';
 
 export { Slider } from './components/slider';
 export type { SliderOrientation, SliderProps } from './components/slider';
+
+export { GhostToggle } from './components/ghost-toggle';
+export type { GhostToggleProps } from './components/ghost-toggle';
+
+export { ColorSwatches } from './components/color-swatches';
+export type { ColorSwatchesProps, ColorSwatchOption } from './components/color-swatches';
 
 export { CircularProgress } from './components/circular-progress';
 export type { CircularProgressProps } from './components/circular-progress';

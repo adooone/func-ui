@@ -46,6 +46,17 @@
   }
 }
 
+.bare {
+  background-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  border-radius: 0;
+
+  &:focus {
+    box-shadow: none;
+  }
+}
+
 .invalid {
   box-shadow: inset 0 0 0 2px var(--fui-status-error-text);
 
@@ -74,4 +85,10 @@
 .error {
   opacity: 1;
   color: var(--fui-status-error-text);
+}
+
+.autoGrow {
+  resize: none;
+  overflow-y: auto;
+  min-height: 0;
 }
