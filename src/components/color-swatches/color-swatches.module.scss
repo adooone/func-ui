@@ -1,0 +1,53 @@
+@use '../../styles/tokens' as *;
+
+.swatches {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+}
+
+.swatch,
+.word {
+  appearance: none;
+  margin: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  color: var(--fui-text);
+  transition: border-color 120ms ease, background-color 120ms ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--fui-accent);
+    outline-offset: 2px;
+  }
+}
+
+.swatch {
+  box-sizing: border-box;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 2px solid transparent;
+}
+
+.word {
+  padding: $space-1 $space-3;
+  border: 1px solid color-mix(in srgb, var(--fui-text) 15%, transparent);
+  background: transparent;
+  font: inherit;
+  opacity: 0.7;
+}
+
+.selected {
+  border-color: color-mix(in srgb, var(--fui-text) 80%, transparent);
+}
+
+.word.selected {
+  background: color-mix(in srgb, var(--fui-text) 10%, transparent);
+  border-color: color-mix(in srgb, var(--fui-text) 60%, transparent);
+  opacity: 1;
+}

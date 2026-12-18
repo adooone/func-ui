@@ -26,12 +26,14 @@ import {
   Chip,
   CircularProgress,
   CodeBlock,
+  ColorSwatches,
   CopyButton,
   DataTable,
   Divider,
   Drawer,
   EmptyState,
   FileButton,
+  GhostToggle,
   Glass,
   Icon,
   IconButton,
@@ -41,6 +43,7 @@ import {
   LampButton,
   LampIconButton,
   LampMeter,
+  LampSlider,
   LampStatus,
   LampSwitch,
   LinkButton,
@@ -375,6 +378,9 @@ function Showcase() {
   const [lampStatus, setLampStatus] = useState<LampStatusValue>('running');
   const [lampMeterValue, setLampMeterValue] = useState(60);
   const [circularGlow, setCircularGlow] = useState(true);
+  const [ghostOpen, setGhostOpen] = useState(false);
+  const [swatch, setSwatch] = useState<string | null>(null);
+  const [bareNote, setBareNote] = useState('');
 
   // A different line every visit, like the lamp.
   const [funkLine] = useState(() => funkLines[Math.floor(Math.random() * funkLines.length)]);
@@ -1682,6 +1688,64 @@ function Showcase() {
                         options={['0', '25', '50', '75', '100'] as const}
                         value={String(lampMeterValue)}
                         onChange={(v) => setLampMeterValue(Number(v))}
+                      />
+                    </div>
+                  </Entry>
+
+                  <Entry
+                    name="LampSlider"
+                    description="A LampMeter you can set — an invisible native range input over the lamps keeps the hand, the arrow keys and the screen reader."
+                  >
+                    <LampSlider
+                      label="Volume"
+                      value={lampMeterValue}
+                      onChange={setLampMeterValue}
+                      step={5}
+                      tone={lampTone}
+                      size={lampSize}
+                      lampCount={8}
+                    />
+                  </Entry>
+
+                  <Entry
+                    name="GhostToggle"
+                    description="A bare word that lights an accent underline while pressed — a single toggle in the ghost look."
+                  >
+                    <GhostToggle pressed={ghostOpen} onClick={() => setGhostOpen((open) => !open)}>
+                      12 listening
+                    </GhostToggle>
+                  </Entry>
+
+                  <Entry
+                    name="ColorSwatches"
+                    description="A single choice from colour swatches, with an optional word option such as auto."
+                  >
+                    <ColorSwatches
+                      label="Colour"
+                      value={swatch}
+                      onChange={setSwatch}
+                      options={[
+                        { value: null, label: 'auto' },
+                        { value: '#e85d4a', label: 'red', color: '#e85d4a' },
+                        { value: '#f2b84b', label: 'amber', color: '#f2b84b' },
+                        { value: '#36ce91', label: 'green', color: '#36ce91' },
+                      ]}
+                    />
+                  </Entry>
+
+                  <Entry
+                    name="Bare Input and Textarea"
+                    description="bare drops the frame and the fill; autoGrow lets the Textarea follow its text."
+                  >
+                    <div className="flex max-w-xs flex-col gap-3">
+                      <Input bare placeholder="Bare input" />
+                      <Textarea
+                        bare
+                        autoGrow
+                        rows={1}
+                        value={bareNote}
+                        onChange={(event) => setBareNote(event.target.value)}
+                        placeholder="Bare, growing textarea"
                       />
                     </div>
                   </Entry>

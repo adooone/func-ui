@@ -7,10 +7,11 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   helperText?: string;
   error?: string;
   size?: 'sm' | 'md';
+  bare?: boolean;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, helperText, error, size = 'md', id, className, ...props },
+  { label, helperText, error, size = 'md', bare = false, id, className, ...props },
   ref,
 ) {
   const uid = useId();
@@ -29,7 +30,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <input
         ref={ref}
         id={inputId}
-        className={cn(styles.input, styles[size], invalid && styles.invalid)}
+        className={cn(styles.input, styles[size], bare && styles.bare, invalid && styles.invalid)}
         aria-invalid={invalid || undefined}
         aria-describedby={message != null ? messageId : undefined}
         {...props}
