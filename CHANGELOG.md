@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/adooone/func-ui/compare/v0.5.0...v0.6.0) (2026-12-18)
+
+
+### Features
+
+* player controls — LampSlider, GhostToggle, ColorSwatches, bare fields (IDEA-20) ([#15](https://github.com/adooone/func-ui/issues/15)) ([36ffd94](https://github.com/adooone/func-ui/commit/36ffd942ca423dd9cabfbcb3a8b102bb1ab40674))
+
 ## [0.5.0](https://github.com/adooone/func-ui/compare/v0.4.0...v0.5.0) (2026-11-11)
 
 
